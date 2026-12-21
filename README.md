@@ -9,7 +9,7 @@ Send a message, photo or file between your phone and your computer. Copy it on o
 
 ## Use it
 
-Open **https://milanpatel98.github.io/relae/**
+Open **https://milanpatel98.github.io/RELAE/**
 
 - **Computer (Edge or Chrome):** click **Install** in the top bar so Relae runs as its own app window.
 - **iPhone (Safari):** tap Share → **Add to Home Screen**, then open Relae from the Home Screen.
