@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Relae</title>
+<meta name="description" content="Send a message, photo or file between your phone and your computer.">
+<meta name="theme-color" content="#E0E1E4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Relae">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-view="boot">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2.2"/><path d="M9 4.5V3.6c0-.6.4-1.1 1-1.1h4c.6 0 1 .5 1 1.1v.9"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 11v9h14v-9"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5h3"/></symbol>
+  <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-brk" viewBox="0 0 100 100"><path d="M2 20V8a6 6 0 0 1 6-6h12M80 2h12a6 6 0 0 1 6 6v12M98 80v12a6 6 0 0 1-6 6H80M20 98H8a6 6 0 0 1-6-6V80"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M8 21h8"/></symbol>
+</svg>
+
+<!-- iPhone in Safari: must be added to the Home Screen first -->
+<section class="view" id="v-install">
+  <div class="hero">
+    <img class="hero-logo" src="assets/logo.png" alt="">
+    <img class="hero-wm" src="assets/wordmark.png" alt="Relae">
+    <h1>Your phone and your computer, one tap apart</h1>
+  </div>
+  <ol class="steps">
+    <li><span><svg><use href="#i-share"/></svg></span><em>Tap <b>Share</b> in Safari</em></li>
+    <li><span><svg><use href="#i-plus"/></svg></span><em>Choose <b>Add to Home Screen</b></em></li>
+    <li><span><img src="assets/logo.png" alt=""></span><em>Open Relae from your Home Screen</em></li>
+  </ol>
+  <div class="arrow-hint" aria-hidden="true"><svg><use href="#i-down"/></svg></div>
+</section>
+
+<!-- First run -->
+<section class="view" id="v-setup">
+  <div class="hero">
+    <img class="hero-logo" src="assets/logo.png" alt="">
+    <img class="hero-wm" src="assets/wordmark.png" alt="Relae">
+    <h1>Name this device</h1>
+    <p>Your other devices will see this name.</p>
+  </div>
+  <div class="field"><input id="setup-name" maxlength="28" autocomplete="off" spellcheck="false" aria-label="Device name"></div>
+  <div class="foot">
+    <button class="btn" id="setup-go">Turn on alerts and continue</button>
+    <p class="fine">Alerts let a message reach you when Relae is closed.</p>
+  </div>
+</section>
+
+<!-- Pair: show my code, or scan another device's code -->
+<section class="view" id="v-pair">
+  <header class="bar">
+    <button class="icon-btn" data-go="home" id="pair-back" aria-label="Back"><svg><use href="#i-back"/></svg></button>
+    <div class="seg" role="tablist">
+      <button role="tab" data-mode="scan">Scan</button>
+      <button role="tab" data-mode="show">My code</button>
+    </div>
+    <span class="icon-btn ghost"></span>
+  </header>
+  <div class="pair-scan">
+    <div class="cam"><video id="cam" playsinline muted></video><svg class="brk"><use href="#i-brk"/></svg><p class="cam-msg" id="cam-msg"></p></div>
+    <h2>Scan the code on your other device</h2>
+    <p>Open Relae there and choose <b>My code</b>.</p>
+  </div>
+  <div class="pair-show">
+    <div class="qr-card"><div id="qr" class="qr"></div></div>
+    <h2>Scan this with your phone</h2>
+    <p>Open Relae on your phone and tap <b>Scan</b>. You only do this once.</p>
+    <p class="waiting"><i></i>Waiting for your device</p>
+  </div>
+</section>
+
+<!-- Home -->
+<section class="view" id="v-home">
+  <header class="bar top">
+    <img class="mark" src="assets/logo.png" alt="Relae">
+    <div class="bar-r">
+      <button class="install-btn" id="install" hidden><svg><use href="#i-install"/></svg>Install</button>
+      <button class="target" id="target" aria-label="Choose where to send"><span class="av"><svg><use href="#i-pc"/></svg></span><span id="target-name">Front desk</span><svg class="car"><use href="#i-down"/></svg></button>
+      <button class="icon-btn" data-go="devices" aria-label="Devices and settings"><svg><use href="#i-gear"/></svg></button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage"></main>
+
+  <form class="compose" id="compose" autocomplete="off">
+    <div class="att" id="att" hidden></div>
+    <div class="compose-row">
+      <button type="button" class="cb plus" id="attach" aria-label="Add photo or file"><svg><use href="#i-plus"/></svg></button>
+      <textarea id="text" rows="1" placeholder="Message" aria-label="Message"></textarea>
+      <button type="button" class="cb" id="paste" aria-label="Paste"><svg><use href="#i-paste"/></svg></button>
+      <button type="submit" class="cb go" id="send" aria-label="Send" disabled><svg><use href="#i-up"/></svg></button>
+    </div>
+  </form>
+  <input type="file" id="pick-photo" accept="image/*,video/*" hidden>
+  <input type="file" id="pick-camera" accept="image/*" capture="environment" hidden>
+  <input type="file" id="pick-file" hidden>
+  <div class="drop" id="drop"><div><svg><use href="#i-save"/></svg><b>Drop to send</b><small id="drop-to"></small></div></div>
+</section>
+
+<!-- Devices & settings -->
+<section class="view" id="v-devices">
+  <header class="bar">
+    <button class="icon-btn" data-go="home" aria-label="Back"><svg><use href="#i-back"/></svg></button>
+    <span></span>
+    <span class="icon-btn ghost"></span>
+  </header>
+  <div class="page">
+    <h1>Devices</h1>
+    <div class="lbl">Paired</div>
+    <div class="grp" id="dev-list"></div>
+    <div class="grp">
+      <button class="row strong" data-pair="scan"><span class="di ink"><svg><use href="#i-cam"/></svg></span><span class="lo">Scan to add a device</span></button>
+      <button class="row strong" data-pair="show"><span class="di"><svg><use href="#i-qr"/></svg></span><span class="lo">Show my code</span></button>
+    </div>
+    <div class="lbl">This device</div>
+    <div class="grp">
+      <label class="row"><span class="lo">Name</span><input class="inline" id="my-name" maxlength="28" spellcheck="false"></label>
+      <div class="row"><span class="lo">Alerts<small id="alert-state"></small></span><button class="tg" id="tg-alerts" role="switch" aria-label="Alerts"></button></div>
+      <div class="row"><span class="lo">Copy text when it arrives<small>Only while Relae is open</small></span><button class="tg" id="tg-copy" role="switch" aria-label="Copy text when it arrives"></button></div>
+      <div class="row"><span class="lo">Clear the message after a day</span><button class="tg" id="tg-clear" role="switch" aria-label="Clear the message after a day"></button></div>
+    </div>
+    <p class="fine center">Relae keeps one message on this device and nothing anywhere else. Messages are encrypted end to end.</p>
+  </div>
+</section>
+
+<!-- sheets -->
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet-attach" role="dialog" aria-label="Add">
+  <div class="grab"></div>
+  <h3>Send<small id="attach-to"></small></h3>
+  <div class="g4">
+    <button class="ab" data-pick="photo"><span><svg><use href="#i-img"/></svg></span>Photos</button>
+    <button class="ab" data-pick="camera"><span><svg><use href="#i-cam"/></svg></span>Camera</button>
+    <button class="ab" data-pick="file"><span><svg><use href="#i-doc"/></svg></span>Files</button>
+    <button class="ab" data-pick="paste"><span><svg><use href="#i-paste"/></svg></span>Paste</button>
+  </div>
+</div>
+<div class="sheet" id="sheet-target" role="dialog" aria-label="Send to">
+  <div class="grab"></div>
+  <h3>Send to</h3>
+  <div class="grp" id="target-list"></div>
+  <div class="grp"><button class="row strong" data-pair="scan" data-close><span class="di"><svg><use href="#i-plus"/></svg></span><span class="lo">Add a device</span></button></div>
+</div>
+<div class="sheet" id="sheet-rename" role="dialog" aria-label="Device">
+  <div class="grab"></div>
+  <h3 id="rn-title">Device</h3>
+  <div class="grp"><label class="row"><span class="lo">Name</span><input class="inline" id="rn-name" maxlength="28" spellcheck="false"></label></div>
+  <div class="grp"><button class="row red" id="rn-remove"><span class="lo">Unpair</span></button></div>
+  <button class="btn" id="rn-done">Done</button>
+</div>
+
+<div class="viewer" id="viewer"><button class="icon-btn" id="viewer-x" aria-label="Close"><svg><use href="#i-x"/></svg></button><img id="viewer-img" alt=""></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="lib/qrcode.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
